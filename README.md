@@ -5,6 +5,7 @@
 Ce projet consiste à concevoir et implémenter un pipeline de données analytique à partir de l'export public Google Analytics 4 (GA4) disponible dans BigQuery.
 
 L'objectif est de construire une chaîne de traitement reproductible permettant de :
+
 - ingérer les événements GA4 sur une période de 92 jours ;
 - conserver les données brutes et leurs champs imbriqués ;
 - transformer les événements en modèles analytiques adaptés aux usages métier ;
@@ -30,43 +31,44 @@ Le pipeline utilise Python pour l'orchestration, la configuration, les règles m
 
 ## 2. Architecture
 
-                 Google Analytics 4
-                BigQuery Public Dataset
-                          |
-                          v
-                 Python Ingestion
-              Extraction quotidienne
-              Journalisation / staging
-                          |
-                          v
-                   RAW DATASET
-                   ga4_events
-              4 295 584 événements
-                          |
-                          v
-                Python Transformation
-                 BigQuery SQL
-                          |
-          +---------------+----------------+
-          |               |                |
-          v               v                v
-     fct_sessions     fct_orders     fct_order_items
-          |               |                |
-          +---------------+----------------+
-                          |
-              +-----------+-----------+
-              |                       |
-              v                       v
-       agg_daily_channel         agg_products
-              |                       |
-              v                       v
-      vw_daily_channel_trends  vw_products_by_channel
-              |                       |
-              +-----------+-----------+
-                          |
-                          v
-                   Looker Studio
-        Overview / Acquisition / Products
+```text
+             Google Analytics 4
+            BigQuery Public Dataset
+                      |
+                      v
+             Python Ingestion
+          Extraction quotidienne
+          Journalisation / staging
+                      |
+                      v
+               RAW DATASET
+               ga4_events
+          4 295 584 événements
+                      |
+                      v
+            Python Transformation
+             BigQuery SQL
+                      |
+      +---------------+----------------+
+      |               |                |
+      v               v                v
+ fct_sessions     fct_orders     fct_order_items
+      |               |                |
+      +---------------+----------------+
+                      |
+          +-----------+-----------+
+          |                       |
+          v                       v
+   agg_daily_channel         agg_products
+          |                       |
+          v                       v
+  vw_daily_channel_trends  vw_products_by_channel
+          |                       |
+          +-----------+-----------+
+                      |
+                      v
+               Looker Studio
+    Overview / Acquisition / Products
 ```
 
 ### Technologies utilisées
@@ -83,6 +85,7 @@ Le pipeline utilise Python pour l'orchestration, la configuration, les règles m
 
 ## 3. Structure du dépôt
 
+```text
 eskimoz-data-engineering/
 │
 ├── README.md
@@ -138,7 +141,7 @@ Les fichiers de sauvegarde et scripts exploratoires locaux ne sont pas inclus da
 ### 4.1. Cloner le projet
 
 ```bash
-git clone <URL_DU_DEPOT>
+git clone https://github.com/Diane-Fadwa/eskimoz-data-engineering.git
 cd eskimoz-data-engineering
 ```
 
@@ -183,6 +186,8 @@ BQ_SOURCE_TABLE_PREFIX=events_
 LOG_LEVEL=INFO
 ```
 
+Remplacer `your-gcp-project-id` par l'identifiant du projet Google Cloud utilisé.
+
 Les identifiants et variables sensibles ne sont pas versionnés.
 
 ### 4.5. Authentification Google Cloud
@@ -225,11 +230,12 @@ python -m src.ingest \
 ```
 
 Le processus :
-1. génère la liste des dates à traiter ;
-2. identifie la table source GA4 correspondant à chaque journée ;
-3. crée une table de staging quotidienne ;
-4. enregistre le nombre de lignes et les octets facturés ;
-5. consolide les tables de staging dans la table brute finale.
+
+- génère la liste des dates à traiter ;
+- identifie la table source GA4 correspondant à chaque journée ;
+- crée une table de staging quotidienne ;
+- enregistre le nombre de lignes et les octets facturés ;
+- consolide les tables de staging dans la table brute finale.
 
 La table brute est :
 
@@ -238,12 +244,15 @@ La table brute est :
 Elle conserve les champs d'origine de GA4, y compris les structures imbriquées.
 
 **Partitionnement et clustering :**
+
 - Partitionnement : `ingestion_date`.
 - Clustering : `event_name`, `user_pseudo_id`.
 
-Le partitionnement permet de filtrer les données selon la date d'ingestion et le clustering facilite les requêtes portant notamment sur les événements et les utilisateurs.
+Dans l'implémentation actuelle, la consolidation utilise `CURRENT_DATE()` pour renseigner `ingestion_date` sur toutes les lignes. Les données se retrouvent donc dans une seule partition.
 
-**Important :** `ingestion_date` correspond à la date d'ingestion, et non à la date de l'événement GA4. Dans cette implémentation, la consolidation utilise `CURRENT_DATE()`.
+Le partitionnement est configuré, mais ne permet pas encore un véritable découpage quotidien ni un bénéfice significatif de partition pruning.
+
+L'utilisation d'une date d'ingestion distincte de la date de l'événement permet de distinguer la logique d'arrivée des données de leur date métier. Une évolution possible consisterait à conserver une date d'ingestion propre à chaque journée chargée.
 
 ### Étape 2 — Transformations analytiques
 
@@ -285,13 +294,14 @@ Le modèle distingue les faits au niveau session, commande et article, puis les 
 **Grain :** un événement GA4 par ligne.
 
 Cette table conserve les données sources, notamment :
+
 - `event_date`
 - `event_timestamp`
 - `event_name`
 - `user_pseudo_id`
 - `event_params`
 - `items`
-- les informations de device et de géographie
+- les informations de device et de géographie ;
 - les informations de trafic disponibles dans l'export.
 
 Les champs imbriqués sont conservés afin de ne pas perdre d'information pendant l'ingestion.
@@ -300,9 +310,10 @@ Les champs imbriqués sont conservés afin de ne pas perdre d'information pendan
 
 **Grain :** une ligne par utilisateur et session.
 
-Clé logique : `user_pseudo_id` + `ga_session_id`.
+**Clé logique :** `user_pseudo_id` + `ga_session_id`.
 
 Principaux attributs :
+
 - date de session ;
 - source, medium et campagne ;
 - canal d'acquisition ;
@@ -325,6 +336,7 @@ La clé de commande repose sur l'identifiant utilisateur et le `transaction_id`.
 Les événements `purchase` sont dédupliqués pour éviter de compter plusieurs fois une même commande.
 
 La table conserve notamment :
+
 - la clé de commande ;
 - la clé de session ;
 - la date ;
@@ -335,9 +347,10 @@ La table conserve notamment :
 
 **Grain :** une ligne par article dans une commande.
 
-Clé logique : `order_key` + `item_position`.
+**Clé logique :** `order_key` + `item_position`.
 
 Attributs :
+
 - identifiant de commande ;
 - position de l'article ;
 - identifiant et nom du produit ;
@@ -353,6 +366,7 @@ Cette table permet les analyses détaillées au niveau produit.
 **Grain :** une ligne par date, canal et catégorie d'appareil.
 
 Indicateurs :
+
 - sessions ;
 - sessions engagées ;
 - utilisateurs distincts journaliers ;
@@ -370,6 +384,7 @@ Cette table est utilisée pour les analyses quotidiennes et la page Acquisition.
 **Grain :** une ligne par produit et catégorie selon la clé d'agrégation définie dans la requête SQL.
 
 Indicateurs :
+
 - quantité totale vendue ;
 - revenu total ;
 - prix unitaire moyen simple ;
@@ -379,13 +394,14 @@ Indicateurs :
 
 ### 6.7. Vues complémentaires pour Looker Studio
 
-Deux vues supplémentaires sont utilisées :
+Deux vues supplémentaires sont utilisées.
 
 **`vw_daily_channel_trends`**
 
 Cette vue fournit un calendrier quotidien complet par canal et appareil, avec les indicateurs de tendance et les métriques glissantes sur sept jours.
 
 Elle expose notamment :
+
 - les sessions et commandes quotidiennes ;
 - les sommes glissantes des commandes et sessions sur sept jours ;
 - le taux de conversion glissant calculé comme le ratio des sommes ;
@@ -394,6 +410,7 @@ Elle expose notamment :
 **`vw_products_by_channel`**
 
 Cette vue relie les articles aux commandes et aux sessions afin d'exposer les dimensions nécessaires aux filtres Looker Studio :
+
 - date de commande ;
 - canal ;
 - appareil ;
@@ -406,6 +423,22 @@ Cette vue relie les articles aux commandes et aux sessions afin d'exposer les di
 Elle permet de filtrer les analyses produits par période, canal et appareil.
 
 Les tables de faits restent disponibles pour les analyses détaillées. Les sources destinées au dashboard sont les agrégats et vues adaptés à chaque page.
+
+### 6.8. Volumétrie des tables
+
+Les volumes ci-dessous ont été vérifiés dans BigQuery après l'exécution du pipeline.
+
+| Table | Nombre de lignes |
+|---|---:|
+| `raw.ga4_events` | 4 295 584 |
+| `fct_sessions` | 360 129 |
+| `fct_orders` | 4 918 |
+| `fct_order_items` | 14 615 |
+| `agg_daily_channel` | 1 893 |
+| `agg_products` | 965 |
+| `vw_products_by_channel` | 14 615 |
+
+Le nombre de lignes de `vw_daily_channel_trends` dépend des combinaisons date, canal et appareil produites par la vue.
 
 ## 7. Règles métier
 
@@ -448,6 +481,7 @@ Les domaines internes suivants sont identifiés comme self-referrals :
 Ils ne doivent pas être interprétés comme une nouvelle acquisition externe.
 
 Le traitement distingue :
+
 - les commandes dans des sessions contenant un self-referral ;
 - les commandes avec une source externe antérieure dans la même session ;
 - les commandes réattribuées à une dernière source externe connue dans l'historique de l'utilisateur ;
@@ -473,6 +507,7 @@ La fonction `validate_marts()` vérifie la cohérence des tables après les tran
 ### Contrôles de cohérence
 
 Les contrôles vérifient notamment :
+
 - l'égalité entre les sessions de `fct_sessions` et `agg_daily_channel` ;
 - l'égalité des sessions engagées ;
 - l'égalité des commandes ;
@@ -488,8 +523,6 @@ Les contrôles vérifient notamment :
 Les revenus des sessions, des commandes et de l'agrégat journalier doivent correspondre à une tolérance de 0,01 USD.
 
 Les revenus des articles et des produits sont également comparés séparément.
-
-**Écart observé :**
 
 | Indicateur | Revenu |
 |---|---:|
@@ -510,16 +543,16 @@ Les résultats sont disponibles dans `reports/kpis.md` et `reports/kpis.csv`.
 
 ### 9.1. Conversion
 
-Définition :
+**Définition :**
 
-`Taux de conversion = Nombre de commandes / Nombre de sessions`
+Taux de conversion = Nombre de commandes / Nombre de sessions
 
 | Période | Sessions | Commandes | Conversion |
 |---|---:|---:|---:|
 | Novembre 2020 | 108 401 | 1 711 | 1,58 % |
 | Décembre 2020 | 133 351 | 2 312 | 1,73 % |
 | Janvier 2021 | 118 377 | 895 | 0,76 % |
-| **Global** | **360 129** | **4 918** | **1,37 %** |
+| Global | 360 129 | 4 918 | 1,37 % |
 
 La moyenne arithmétique des taux de conversion par canal est de 1,85 %, différente du taux global de 1,37 %.
 
@@ -527,12 +560,12 @@ Le taux global est calculé à partir du total des commandes divisé par le tota
 
 ### 9.2. Panier moyen
 
-Définition :
+**Définition :**
 
-`AOV = Revenu total / Nombre de commandes`
+AOV = Revenu total / Nombre de commandes
 
-- AOV global : **69,16 USD**
-- Moyenne arithmétique des AOV par canal : **64,98 USD**
+- AOV global : 69,16 USD.
+- Moyenne arithmétique des AOV par canal : 64,98 USD.
 
 L'AOV global est pondéré par le nombre de commandes, tandis que la moyenne des AOV par canal donne le même poids à chaque canal.
 
@@ -545,7 +578,7 @@ Deux mesures sont comparées :
 
 La moyenne pondérée est calculée ainsi :
 
-`Prix moyen pondéré = Revenu total / Quantité totale`
+Prix moyen pondéré = Revenu total / Quantité totale
 
 Exemple : pour la catégorie Bags, le prix moyen simple est de 28,07 USD et le prix moyen pondéré est de 22,38 USD.
 
@@ -570,13 +603,13 @@ La moyenne par utilisateur permet de comparer les utilisateurs sans laisser les 
 
 Deux méthodes sont comparées :
 
-1. Ratio des sommes glissantes :
+**Ratio des sommes glissantes :**
 
 `SUM(commandes sur 7 jours) / SUM(sessions sur 7 jours)`
 
-2. Moyenne arithmétique des taux de conversion journaliers.
+**Moyenne arithmétique des taux de conversion journaliers.**
 
-L'écart maximal observé est de **0,13 point de pourcentage**, le 21 décembre 2020.
+L'écart maximal observé est de 0,13 point de pourcentage, le 21 décembre 2020.
 
 Le ratio des sommes est généralement plus représentatif du taux global sur la période, car il tient compte du volume de sessions quotidien.
 
@@ -599,6 +632,7 @@ Les 1 419 commandes avec une source externe antérieure dans la même session co
 ### 9.7. Réconciliation par dimensions
 
 Le rapport inclut également une réconciliation des commandes et des revenus par :
+
 - canal d'acquisition ;
 - catégorie d'appareil ;
 - pays.
@@ -611,9 +645,10 @@ Le dashboard comporte trois pages.
 
 ### 10.1. Overview
 
-Objectif : donner une vue synthétique de la performance e-commerce.
+**Objectif :** donner une vue synthétique de la performance e-commerce.
 
 Contenu :
+
 - sessions ;
 - commandes ;
 - revenus ;
@@ -624,6 +659,7 @@ Contenu :
 - taux de conversion glissant sur sept jours.
 
 Filtres :
+
 - période ;
 - canal ;
 - appareil.
@@ -634,9 +670,10 @@ La période par défaut couvre les 92 jours de l'étude.
 
 ### 10.2. Acquisition
 
-Objectif : comparer la performance des canaux d'acquisition.
+**Objectif :** comparer la performance des canaux d'acquisition.
 
 Tableau par canal :
+
 - sessions ;
 - part des sessions ;
 - commandes ;
@@ -648,11 +685,13 @@ La page comprend également une répartition par catégorie d'appareil et une mi
 
 Formules utilisées :
 
-`Conversion = SUM(orders) / SUM(sessions)`
+```text
+Conversion = SUM(orders) / SUM(sessions)
 
-`AOV = SUM(revenue_usd) / SUM(orders)`
+AOV = SUM(revenue_usd) / SUM(orders)
 
-`Revenue per session = SUM(revenue_usd) / SUM(sessions)`
+Revenue per session = SUM(revenue_usd) / SUM(sessions)
+```
 
 Ces ratios sont calculés à partir des sommes des numérateurs et dénominateurs afin de rester cohérents lors des regroupements et filtrages.
 
@@ -660,9 +699,10 @@ Ces ratios sont calculés à partir des sommes des numérateurs et dénominateur
 
 ### 10.3. Products
 
-Objectif : analyser les produits et catégories générant le plus de revenus.
+**Objectif :** analyser les produits et catégories générant le plus de revenus.
 
 Contenu :
+
 - Top 10 produits par revenu ;
 - Top 10 catégories par revenu ;
 - prix moyen pondéré ;
@@ -670,25 +710,26 @@ Contenu :
 
 Formules :
 
-`Prix moyen pondéré = SUM(total_revenue_usd) / SUM(total_quantity)`
+```text
+Prix moyen pondéré =
+SUM(total_revenue_usd) / SUM(total_quantity)
 
-`Quantité moyenne par commande = SUM(total_quantity) / COUNT_DISTINCT(order_key)`
+Quantité moyenne par commande =
+SUM(total_quantity) / COUNT_DISTINCT(order_key)
+```
 
 La vue `vw_products_by_channel` permet de conserver les filtres de date, de canal et d'appareil.
 
-Attention : cette vue est au grain commande-produit. Il ne faut pas additionner `orders_count` sur les lignes produits, car une commande contenant plusieurs produits apparaîtrait plusieurs fois.
+**Attention :** cette vue est au grain commande-produit. Il ne faut pas additionner `orders_count` sur les lignes produits, car une commande contenant plusieurs produits apparaîtrait plusieurs fois.
 
 ![Products](screenshots/products.png)
 
 ### Accès au dashboard
 
-**Lien Looker Studio :** ## Dashboard Looker Studio
-
-Le dashboard interactif est accessible ici :
-
 [Consulter le dashboard Looker Studio](https://datastudio.google.com/reporting/6652e640-7ca6-4830-86f7-b733a863dd81)
 
-Il comporte trois pages :
+Le dashboard interactif comporte trois pages :
+
 - **Overview** : vue globale des KPI et évolution quotidienne.
 - **Acquisition** : performances par canal et par appareil.
 - **Products** : analyse des produits et catégories.
@@ -698,13 +739,15 @@ Il comporte trois pages :
 Le dataset contient plus de 4,2 millions d'événements, avec des champs imbriqués.
 
 Le traitement des données volumineuses est effectué directement dans BigQuery afin de :
+
 - limiter les transferts de données vers l'environnement Python ;
 - exploiter le moteur SQL distribué ;
 - traiter les structures imbriquées au plus près des données ;
-- bénéficier du partitionnement et du clustering ;
+- bénéficier du clustering et, lorsque le schéma de partitionnement le permet, du partition pruning ;
 - faciliter la reproductibilité des transformations.
 
 Python est utilisé pour :
+
 - orchestrer les différentes étapes ;
 - gérer les paramètres et la configuration ;
 - appliquer les règles métier réutilisables ;
@@ -715,7 +758,7 @@ Python est utilisé pour :
 
 Cette séparation permet de garder les traitements volumineux dans le moteur analytique et de conserver une logique métier lisible et testable dans Python.
 
-## 12. Idempotence et stratégie de rechargement
+## 12. Reprise sur erreur et stratégie de rechargement
 
 L'ingestion utilise des tables de staging quotidiennes.
 
@@ -734,6 +777,7 @@ La vérification actuelle repose sur l'existence de la table de staging et ne v�
 Une table existante après une tentative interrompue peut donc conduire à un statut `SKIPPED`, même si son état doit encore être vérifié.
 
 Cette limite a été observée lors du traitement du 1er novembre 2020 :
+
 - une première tentative a été journalisée `FAILED` ;
 - deux tentatives ultérieures ont été journalisées `SKIPPED` ;
 - la table de staging contenait finalement 31 272 lignes ;
@@ -767,8 +811,7 @@ La Sandbox présente plusieurs contraintes importantes :
 - absence de prise en charge de certaines fonctionnalités, notamment les opérations DML telles que `MERGE`, `UPDATE` et `DELETE` ;
 - absence de certaines fonctionnalités avancées de BigQuery.
 
-Documentation officielle :
-https://cloud.google.com/bigquery/docs/sandbox
+Documentation officielle : https://cloud.google.com/bigquery/docs/sandbox
 
 ### Problème des 60 jours
 
@@ -777,14 +820,15 @@ Le jeu de données couvre 92 jours, alors que les ressources de la Sandbox expir
 Cette contrainte concerne la durée de conservation des ressources BigQuery et non le nombre de jours historiques que l'on peut interroger dans la source publique.
 
 Pour ce projet :
+
 - l'extraction a été organisée en tables de staging quotidiennes ;
 - les tables ont été consolidées dans une table brute finale ;
 - la table brute utilise `ingestion_date` comme partition, et non `event_date` ;
 - les paramètres d'expiration par défaut du dataset ont été désactivés lorsque cela était possible.
 
-Le partitionnement par `ingestion_date` évite de créer des partitions historiques fondées sur les dates d'événements de 2020 et 2021.
+**Limite importante :** le partitionnement actuel affecte `CURRENT_DATE()` à toutes les lignes lors de la consolidation. Il ne crée donc pas de partitions quotidiennes correspondant aux dates d'ingestion.
 
-**Limite importante :** ce contournement ne supprime pas la limite de rétention de 60 jours imposée par la Sandbox. Il ne garantit donc pas une conservation permanente des tables et vues. Les données et ressources doivent être recréées ou rechargées après leur expiration.
+Par ailleurs, ce contournement ne supprime pas la limite de rétention de 60 jours imposée par la Sandbox. Il ne garantit donc pas une conservation permanente des tables et vues. Les données et ressources doivent être recréées ou rechargées après leur expiration.
 
 En environnement de production avec facturation activée, les politiques d'expiration peuvent être configurées selon les besoins de conservation.
 
@@ -793,6 +837,7 @@ En environnement de production avec facturation activée, les politiques d'expir
 La Sandbox ne permettant pas toutes les fonctionnalités de BigQuery, les choix de ce projet ne représentent pas nécessairement l'architecture de production définitive.
 
 Une migration vers un projet avec facturation activée permettrait notamment :
+
 - d'utiliser `MERGE` pour les mises à jour incrémentales ;
 - de définir des politiques de rétention adaptées ;
 - de bénéficier des fonctionnalités BigQuery non disponibles dans la Sandbox ;
@@ -805,6 +850,7 @@ Les exports GA4 peuvent être corrigés ou complétés après leur première pub
 Une stratégie de production devrait recharger régulièrement une fenêtre glissante de plusieurs jours, par exemple les trois derniers jours, avec une marge adaptée aux délais de correction observés.
 
 Le processus recommandé serait :
+
 1. identifier les journées susceptibles d'avoir été corrigées ;
 2. recharger ces journées depuis la source ;
 3. remplacer ou mettre à jour les données correspondantes ;
@@ -818,9 +864,10 @@ La fenêtre exacte doit être ajustée à la fraîcheur réelle des données et 
 
 Le partitionnement est utile lorsque les requêtes filtrent fréquemment les données par date et que le volume justifie la réduction des données scannées.
 
-La table brute est partitionnée par `ingestion_date`, ce qui correspond à la logique d'ingestion quotidienne.
+La table brute est configurée avec un partitionnement sur `ingestion_date`. Cependant, l'affectation de `CURRENT_DATE()` à toutes les lignes lors de la consolidation signifie que les données sont actuellement regroupées dans une seule partition. Le bénéfice du partitionnement n'est donc pas pleinement exploité.
 
 Pour `fct_sessions`, un partitionnement par `session_date` pourrait devenir pertinent si :
+
 - le volume de données augmente ;
 - les analyses utilisent fréquemment des filtres de période ;
 - le volume de données scanné devient significatif ;
@@ -829,9 +876,10 @@ Pour `fct_sessions`, un partitionnement par `session_date` pourrait devenir pert
 Le partitionnement ne doit pas être appliqué automatiquement à toutes les tables. Pour une petite table, son bénéfice peut être limité.
 
 Les optimisations complémentaires comprennent :
+
 - clustering sur les dimensions fréquemment filtrées ;
 - sélection explicite des colonnes ;
-- filtrage sur les partitions ;
+- filtrage sur les partitions lorsqu'elles sont pertinentes ;
 - pré-agrégation des métriques utilisées dans Looker Studio ;
 - limitation des jointures coûteuses ;
 - utilisation des ratios calculés à partir des sommes.
@@ -843,6 +891,7 @@ Pour une plateforme destinée à 50 consultants et 300 clients, l'architecture d
 ### Organisation des données
 
 Une approche possible consiste à utiliser :
+
 - un projet Google Cloud par environnement ;
 - des datasets séparés par client ou groupe de clients selon les exigences d'isolation ;
 - des vues autorisées pour exposer uniquement les données nécessaires ;
@@ -856,6 +905,7 @@ L'objectif est d'éviter qu'un consultant ou un client puisse accéder aux donn�
 Les tables journalières et produits peuvent être pré-agrégées pour les usages courants.
 
 Les consultants peuvent accéder :
+
 - aux KPI globaux ;
 - aux tendances quotidiennes ;
 - aux performances par canal ;
@@ -901,6 +951,7 @@ Les prix ci-dessous sont des ordres de grandeur en USD et doivent être revérif
 Le stockage logique actif BigQuery est facturé selon le volume conservé. Les 10 premiers GiB mensuels bénéficient du niveau gratuit.
 
 À titre indicatif, avec un tarif de l'ordre de 0,02 à 0,023 USD par GiB et par mois :
+
 - 50 GiB conservés : environ 0,80 à 0,92 USD par mois après les 10 GiB gratuits ;
 - 600 GiB conservés après douze mois : environ 12 à 14 USD par mois après la franchise, si le volume logique est proche de ces hypothèses.
 
@@ -911,6 +962,7 @@ Le coût réel dépend du volume logique effectivement stocké, des tables inter
 En tarification à la demande, le premier 1 TiB de données traitées par mois est gratuit. Au-delà, le tarif de référence affiché pour plusieurs régions est de 6,25 USD par TiB scanné.
 
 Exemples indicatifs hors franchise :
+
 - 2 TiB scannés : environ 6,25 USD ;
 - 5 TiB scannés : environ 25 USD ;
 - 10 TiB scannés : environ 56,25 USD.
@@ -922,6 +974,7 @@ L'ingestion par chargement batch dans BigQuery est généralement gratuite côt�
 Pour 50 Go de données entrantes par mois, une utilisation modérée avec des requêtes optimisées et des agrégats pré-calculés peut conserver des coûts BigQuery faibles.
 
 Le coût total dépend toutefois :
+
 - du nombre de requêtes ;
 - du volume scanné par requête ;
 - de la rétention ;
@@ -934,8 +987,7 @@ Cette estimation n'inclut pas Cloud Run, Cloud Scheduler, Cloud Composer, Looker
 
 Il est recommandé de mettre en place des budgets, alertes de facturation, quotas et labels pour suivre les coûts par environnement et par client.
 
-Tarification officielle :
-https://cloud.google.com/bigquery/pricing
+Tarification officielle : https://cloud.google.com/bigquery/pricing
 
 ## 18. Tests automatisés
 
@@ -947,7 +999,7 @@ Commande :
 pytest -v
 ```
 
-**Résultat observé : 24 tests réussis.**
+Résultat observé :
 
 ```text
 24 passed in 0.85s
@@ -956,6 +1008,7 @@ pytest -v
 Couverture fonctionnelle :
 
 **Règles métier**
+
 - extraction des paramètres GA4 ;
 - gestion des valeurs numériques et des valeurs nulles ;
 - construction des clés de commande ;
@@ -967,6 +1020,7 @@ Couverture fonctionnelle :
 - validation des poids et des longueurs.
 
 **Ingestion**
+
 - génération d'une date ;
 - génération d'une période ;
 - génération de la période complète ;
@@ -990,6 +1044,7 @@ Colonnes :
 | `bytes_billed` | Octets facturés pour le traitement |
 
 Statuts utilisés :
+
 - `LOADED` : journée chargée ;
 - `REFRESHED` : journée rechargée ;
 - `SKIPPED` : table de staging déjà présente ;
@@ -1002,6 +1057,7 @@ Le nombre total de lignes du journal ne doit pas être interprété comme le nom
 ## 20. Sécurité et gestion des secrets
 
 Le fichier `.gitignore` exclut notamment :
+
 - `.env` et les fichiers de configuration locaux ;
 - les identifiants Google Cloud ;
 - les fichiers de service account ;
@@ -1028,7 +1084,8 @@ Plusieurs évolutions permettraient de renforcer la solution en production :
 - ajouter une CI/CD avec linting, tests et validation des requêtes ;
 - gérer les environnements développement, test et production ;
 - renforcer l'isolation des données dans un contexte multi-clients ;
-- optimiser les modèles et les vues selon les usages réels de Looker Studio.
+- optimiser les modèles et les vues selon les usages réels de Looker Studio ;
+- faire évoluer le partitionnement de la table brute pour obtenir un véritable découpage quotidien.
 
 ## 22. Livrables
 
@@ -1040,7 +1097,14 @@ Plusieurs évolutions permettraient de renforcer la solution en production :
 - Journal d'ingestion.
 - Rapport KPI Markdown et CSV.
 - Dashboard Looker Studio.
+- Captures d'écran des trois pages du dashboard.
+
+**Temps consacré au projet :** [à compléter avec le temps réellement passé].
+
+Projet réalisé dans le cadre d'un exercice technique Data Engineering — GA4 E-commerce Analytics.
 
 ---
 
-*Projet réalisé dans le cadre d'un exercice technique Data Engineering — GA4 E-commerce Analytics.*
+**Dépôt GitHub :** https://github.com/Diane-Fadwa/eskimoz-data-engineering
+
+**Dashboard Looker Studio :** https://datastudio.google.com/reporting/6652e640-7ca6-4830-86f7-b733a863dd81
