@@ -1099,7 +1099,7 @@ Plusieurs évolutions permettraient de renforcer la solution en production :
 - Dashboard Looker Studio.
 - Captures d'écran des trois pages du dashboard.
 
-**Temps consacré au projet :** [à compléter avec le temps réellement passé].
+**Temps consacré au projet :** Environ 2 jours.
 
 Projet réalisé dans le cadre d'un exercice technique Data Engineering — GA4 E-commerce Analytics.
 
