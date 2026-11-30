@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+.venv/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+application_default_credentials.json
+service-account*.json
+
+# Local backup and exploratory scripts
+src/ingest_backup.py
+src/transform_backup.py
+src/test_bigquery.py
+
+# Generated files
+logs/*
+!logs/.gitkeep
+!logs/ingestion_log.csv
+
+reports/*
+!reports/.gitkeep
+!reports/kpis.csv
+!reports/kpis.md
+
+# IDE and OS
+.vscode/
+.DS_Store

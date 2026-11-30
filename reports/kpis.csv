@@ -1,0 +1,641 @@
+metric,dimension,value,unit,notes
+Global conversion rate,All channels,0.013656217633125908,ratio,Orders / sessions
+Average channel conversion rate,Unweighted channel average,0.018488025604807053,ratio,Arithmetic mean of channel conversion rates
+Conversion rate,Email,0.1,ratio,20 orders / 200 sessions
+Conversion rate,Google Obfuscated,0.024495142024905676,ratio,1253 orders / 51153 sessions
+Conversion rate,Organic Search,0.017383433279502977,ratio,1690 orders / 97219 sessions
+Conversion rate,Referral,0.012469888054414057,ratio,88 orders / 7057 sessions
+Conversion rate,Unknown,0.009521693591900212,ratio,1500 orders / 157535 sessions
+Conversion rate,Direct,0.008389306289324874,ratio,316 orders / 37667 sessions
+Conversion rate,Paid Search,0.006227296315516347,ratio,48 orders / 7708 sessions
+Conversion rate,Social,0.0049504950495049506,ratio,1 orders / 202 sessions
+Conversion rate,Affiliate,0.001443001443001443,ratio,2 orders / 1386 sessions
+Conversion rate,Other,0.0,ratio,0 orders / 2 sessions
+Monthly conversion rate,2020-11,0.015783987232590106,ratio,1711 orders / 108401 sessions
+Monthly conversion rate,2020-12,0.017337702754385044,ratio,2312 orders / 133351 sessions
+Monthly conversion rate,2021-01,0.007560590317375842,ratio,895 orders / 118377 sessions
+Global AOV,All channels,69.16327775518504,USD,Total revenue / total orders
+Average channel AOV,Unweighted channel average,64.98043166042095,USD,Arithmetic mean of channel AOVs
+AOV,Affiliate,83.5,USD,2 orders
+AOV,Email,82.95,USD,20 orders
+AOV,Unknown,74.70466666666667,USD,1500 orders
+AOV,Direct,71.73417721518987,USD,316 orders
+AOV,Google Obfuscated,68.82521947326417,USD,1253 orders
+AOV,Paid Search,65.91666666666667,USD,48 orders
+AOV,Organic Search,64.61360946745562,USD,1690 orders
+AOV,Referral,56.57954545454545,USD,88 orders
+AOV,Social,16.0,USD,1 orders
+AOV,Other,,USD,0 orders
+Simple average unit price,Bags,28.06865671641791,USD,
+Quantity-weighted unit price,Bags,22.37536945812808,USD,
+Simple average unit price,Uncategorized Items,26.604895104895103,USD,
+Quantity-weighted unit price,Uncategorized Items,21.408912188728703,USD,
+Simple average unit price,Shop by Brand,17.810673443456164,USD,
+Quantity-weighted unit price,Shop by Brand,14.089500860585199,USD,
+Simple average unit price,Accessories,10.899418121363258,USD,
+Quantity-weighted unit price,Accessories,8.895734597156398,USD,
+Simple average unit price,Uncategorized,14.163716814159292,USD,
+Quantity-weighted unit price,Uncategorized,12.182905982905982,USD,
+Simple average unit price,Clearance,14.39178515007899,USD,
+Quantity-weighted unit price,Clearance,12.450688073394495,USD,
+Simple average unit price,Campus Collection,10.725920679886686,USD,
+Quantity-weighted unit price,Campus Collection,9.342842842842844,USD,
+Simple average unit price,Lifestyle,17.818505338078293,USD,
+Quantity-weighted unit price,Lifestyle,16.822222222222223,USD,
+Simple average unit price,Office,5.417852522639069,USD,
+Quantity-weighted unit price,Office,4.465909090909091,USD,
+Simple average unit price,Google,5.426415094339623,USD,
+Quantity-weighted unit price,Google,4.599397590361446,USD,
+Simple average unit price,New,12.912980420594634,USD,
+Quantity-weighted unit price,New,12.139842983316978,USD,
+Simple average unit price,Apparel,32.2387768379961,USD,
+Quantity-weighted unit price,Apparel,31.553992470774716,USD,
+Simple average unit price,Notebooks & Journals,6.025,USD,
+Quantity-weighted unit price,Notebooks & Journals,6.5049504950495045,USD,
+Simple average unit price,Small Goods,9.226190476190476,USD,
+Quantity-weighted unit price,Small Goods,8.75,USD,
+Simple average unit price,Drinkware,14.432634730538922,USD,
+Quantity-weighted unit price,Drinkware,14.149038461538462,USD,
+Simple average unit price,Stationery,2.4599303135888504,USD,
+Quantity-weighted unit price,Stationery,2.234859675036928,USD,
+Simple average unit price,Writing Instruments,2.3732718894009217,USD,
+Quantity-weighted unit price,Writing Instruments,2.237623762376238,USD,
+Simple average unit price,Electronics Accessories,10.304347826086957,USD,
+Quantity-weighted unit price,Electronics Accessories,10.27450980392157,USD,
+Simple average unit price,Fun,2.0,USD,
+Quantity-weighted unit price,Fun,2.0,USD,
+Simple average unit price,Gift Cards,42.672413793103445,USD,
+Quantity-weighted unit price,Gift Cards,42.672413793103445,USD,
+Simple average unit price,Black Lives Matter,52.0,USD,
+Quantity-weighted unit price,Black Lives Matter,52.0,USD,
+Biggest unit price gap,Bags,5.693287258289828,USD,
+Mean engagement per session,All users,70.34502156449541,seconds,
+Median engagement per session,All users,8.235,seconds,
+Mean total engagement per user,All users,93.77348575627153,seconds,
+Average user mean engagement,All users,56.745270389841586,seconds,
+Rolling 7-day conversion,2020-12-21,0.01924564497663913,ratio,
+Mean daily conversion over 7 days,2020-12-21,0.017969370896064322,ratio,
+Maximum rolling conversion difference,2020-12-21,0.001276274080574808,ratio,Absolute difference between the two methods
+Self-referral reattributed orders,Organic Search,1327,orders,
+Self-referral reattributed orders,Google Obfuscated,947,orders,
+Self-referral reattributed orders,Referral,78,orders,
+Self-referral reattributed orders,Paid Search,46,orders,
+Self-referral reattributed orders,Email,18,orders,
+Self-referral reattributed orders,Affiliate,3,orders,
+Self-referral order share,All orders,0.6366409109394062,ratio,
+Historical reattribution share,Self-referral orders,0.7725966145001597,ratio,Last external source before the first self-referral
+Self-referral orders reattributed,Self-referral orders,2419,orders,
+Self-referral orders without prior external source,Self-referral orders,712,orders,
+Share without prior external source,Self-referral orders,0.2274033854998403,ratio,
+Orders by channel/device/country,Organic Search / desktop / United States,424,orders,"Revenue: 28,974.00 USD"
+Orders by channel/device/country,Unknown / desktop / United States,360,orders,"Revenue: 26,201.00 USD"
+Orders by channel/device/country,Organic Search / mobile / United States,348,orders,"Revenue: 23,335.00 USD"
+Orders by channel/device/country,Google Obfuscated / desktop / United States,322,orders,"Revenue: 23,741.00 USD"
+Orders by channel/device/country,Unknown / mobile / United States,236,orders,"Revenue: 16,760.00 USD"
+Orders by channel/device/country,Google Obfuscated / mobile / United States,204,orders,"Revenue: 14,093.00 USD"
+Orders by channel/device/country,Organic Search / desktop / India,99,orders,"Revenue: 6,356.00 USD"
+Orders by channel/device/country,Direct / desktop / United States,85,orders,"Revenue: 6,199.00 USD"
+Orders by channel/device/country,Organic Search / desktop / Canada,80,orders,"Revenue: 5,548.00 USD"
+Orders by channel/device/country,Unknown / desktop / India,72,orders,"Revenue: 5,480.00 USD"
+Orders by channel/device/country,Unknown / mobile / India,72,orders,"Revenue: 6,401.00 USD"
+Orders by channel/device/country,Direct / mobile / United States,63,orders,"Revenue: 4,233.00 USD"
+Orders by channel/device/country,Unknown / desktop / Canada,63,orders,"Revenue: 6,982.00 USD"
+Orders by channel/device/country,Google Obfuscated / desktop / Canada,63,orders,"Revenue: 4,118.00 USD"
+Orders by channel/device/country,Unknown / mobile / Canada,60,orders,"Revenue: 5,103.00 USD"
+Orders by channel/device/country,Organic Search / mobile / Canada,58,orders,"Revenue: 3,658.00 USD"
+Orders by channel/device/country,Google Obfuscated / desktop / India,57,orders,"Revenue: 3,741.00 USD"
+Orders by channel/device/country,Organic Search / mobile / India,55,orders,"Revenue: 3,555.00 USD"
+Orders by channel/device/country,Google Obfuscated / mobile / India,42,orders,"Revenue: 3,481.00 USD"
+Orders by channel/device/country,Google Obfuscated / mobile / Canada,41,orders,"Revenue: 2,294.00 USD"
+Orders by channel/device/country,Organic Search / desktop / United Kingdom,33,orders,"Revenue: 2,120.00 USD"
+Orders by channel/device/country,Unknown / desktop / Spain,29,orders,"Revenue: 2,024.00 USD"
+Orders by channel/device/country,Google Obfuscated / desktop / United Kingdom,29,orders,"Revenue: 1,962.00 USD"
+Orders by channel/device/country,Unknown / mobile / United Kingdom,24,orders,"Revenue: 1,652.00 USD"
+Orders by channel/device/country,Referral / desktop / United States,23,orders,"Revenue: 1,494.00 USD"
+Orders by channel/device/country,Organic Search / desktop / France,23,orders,"Revenue: 1,162.00 USD"
+Orders by channel/device/country,Organic Search / desktop / Spain,23,orders,Revenue: 993.00 USD
+Orders by channel/device/country,Organic Search / mobile / United Kingdom,22,orders,"Revenue: 1,424.00 USD"
+Orders by channel/device/country,Unknown / desktop / United Kingdom,21,orders,"Revenue: 1,326.00 USD"
+Orders by channel/device/country,Organic Search / desktop / China,21,orders,"Revenue: 1,226.00 USD"
+Orders by channel/device/country,Unknown / desktop / China,21,orders,"Revenue: 1,476.00 USD"
+Orders by channel/device/country,Unknown / desktop / France,20,orders,"Revenue: 1,627.00 USD"
+Orders by channel/device/country,Direct / desktop / Canada,18,orders,"Revenue: 1,966.00 USD"
+Orders by channel/device/country,Google Obfuscated / desktop / France,17,orders,"Revenue: 1,335.00 USD"
+Orders by channel/device/country,Unknown / desktop / Germany,17,orders,"Revenue: 1,468.00 USD"
+Orders by channel/device/country,Google Obfuscated / desktop / Spain,17,orders,Revenue: 931.00 USD
+Orders by channel/device/country,Unknown / tablet / United States,16,orders,"Revenue: 1,256.00 USD"
+Orders by channel/device/country,Unknown / desktop / Mexico,16,orders,Revenue: 918.00 USD
+Orders by channel/device/country,Organic Search / desktop / Japan,16,orders,Revenue: 941.00 USD
+Orders by channel/device/country,Organic Search / desktop / Germany,15,orders,Revenue: 821.00 USD
+Orders by channel/device/country,Organic Search / desktop / Colombia,15,orders,Revenue: 495.00 USD
+Orders by channel/device/country,Paid Search / desktop / United States,15,orders,"Revenue: 1,151.00 USD"
+Orders by channel/device/country,Unknown / mobile / Japan,14,orders,"Revenue: 1,276.00 USD"
+Orders by channel/device/country,Organic Search / mobile / Taiwan,14,orders,Revenue: 621.00 USD
+Orders by channel/device/country,Unknown / mobile / Taiwan,13,orders,Revenue: 939.00 USD
+Orders by channel/device/country,Unknown / mobile / Spain,13,orders,"Revenue: 1,096.00 USD"
+Orders by channel/device/country,Direct / desktop / India,13,orders,"Revenue: 1,029.00 USD"
+Orders by channel/device/country,Google Obfuscated / mobile / United Kingdom,13,orders,Revenue: 722.00 USD
+Orders by channel/device/country,Unknown / desktop / Taiwan,12,orders,Revenue: 638.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Germany,12,orders,"Revenue: 1,008.00 USD"
+Orders by channel/device/country,Unknown / mobile / Turkey,12,orders,Revenue: 548.00 USD
+Orders by channel/device/country,Organic Search / desktop / Singapore,12,orders,Revenue: 596.00 USD
+Orders by channel/device/country,Organic Search / mobile / France,11,orders,Revenue: 461.00 USD
+Orders by channel/device/country,Unknown / desktop / Poland,11,orders,Revenue: 819.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / France,11,orders,Revenue: 529.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Brazil,11,orders,Revenue: 738.00 USD
+Orders by channel/device/country,Organic Search / desktop / Turkey,11,orders,Revenue: 589.00 USD
+Orders by channel/device/country,Direct / mobile / India,11,orders,Revenue: 519.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Australia,11,orders,Revenue: 723.00 USD
+Orders by channel/device/country,Unknown / mobile / Netherlands,11,orders,Revenue: 484.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Japan,11,orders,Revenue: 918.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Germany,10,orders,Revenue: 668.00 USD
+Orders by channel/device/country,Organic Search / desktop / Taiwan,10,orders,Revenue: 566.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Singapore,10,orders,Revenue: 767.00 USD
+Orders by channel/device/country,Unknown / desktop / Hong Kong,10,orders,Revenue: 417.00 USD
+Orders by channel/device/country,Organic Search / mobile / Spain,10,orders,Revenue: 661.00 USD
+Orders by channel/device/country,Organic Search / mobile / Turkey,10,orders,Revenue: 892.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Mexico,10,orders,Revenue: 409.00 USD
+Orders by channel/device/country,Unknown / desktop / Colombia,10,orders,Revenue: 383.00 USD
+Orders by channel/device/country,Organic Search / mobile / Japan,10,orders,Revenue: 649.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / China,10,orders,Revenue: 270.00 USD
+Orders by channel/device/country,Unknown / desktop / Australia,10,orders,"Revenue: 2,087.00 USD"
+Orders by channel/device/country,Unknown / mobile / China,10,orders,Revenue: 719.00 USD
+Orders by channel/device/country,Organic Search / desktop / Ireland,10,orders,Revenue: 756.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / South Korea,10,orders,Revenue: 877.00 USD
+Orders by channel/device/country,Organic Search / mobile / Brazil,9,orders,Revenue: 639.00 USD
+Orders by channel/device/country,Unknown / desktop / Netherlands,9,orders,"Revenue: 1,030.00 USD"
+Orders by channel/device/country,Unknown / desktop / Japan,9,orders,Revenue: 785.00 USD
+Orders by channel/device/country,Organic Search / desktop / Greece,9,orders,Revenue: 559.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Brazil,9,orders,Revenue: 630.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Spain,9,orders,Revenue: 471.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Italy,9,orders,Revenue: 591.00 USD
+Orders by channel/device/country,Unknown / mobile / Singapore,9,orders,Revenue: 433.00 USD
+Orders by channel/device/country,Organic Search / desktop / Italy,9,orders,Revenue: 840.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Netherlands,9,orders,Revenue: 771.00 USD
+Orders by channel/device/country,Organic Search / mobile / Russia,9,orders,Revenue: 441.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / United States,9,orders,Revenue: 769.00 USD
+Orders by channel/device/country,Unknown / desktop / Italy,9,orders,Revenue: 484.00 USD
+Orders by channel/device/country,Unknown / mobile / Poland,9,orders,Revenue: 552.00 USD
+Orders by channel/device/country,Unknown / desktop / Vietnam,9,orders,Revenue: 759.00 USD
+Orders by channel/device/country,Referral / mobile / United States,9,orders,Revenue: 453.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Turkey,8,orders,Revenue: 889.00 USD
+Orders by channel/device/country,Direct / desktop / France,8,orders,Revenue: 491.00 USD
+Orders by channel/device/country,Direct / mobile / Canada,8,orders,Revenue: 404.00 USD
+Orders by channel/device/country,Unknown / desktop / Greece,8,orders,Revenue: 258.00 USD
+Orders by channel/device/country,Organic Search / desktop / Hong Kong,8,orders,Revenue: 270.00 USD
+Orders by channel/device/country,Organic Search / desktop / Netherlands,8,orders,Revenue: 254.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Australia,8,orders,Revenue: 338.00 USD
+Orders by channel/device/country,Organic Search / mobile / Italy,8,orders,Revenue: 565.00 USD
+Orders by channel/device/country,Unknown / mobile / France,8,orders,Revenue: 367.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Indonesia,8,orders,Revenue: 684.00 USD
+Orders by channel/device/country,Organic Search / mobile / Singapore,8,orders,Revenue: 591.00 USD
+Orders by channel/device/country,Organic Search / desktop / Brazil,8,orders,Revenue: 356.00 USD
+Orders by channel/device/country,Organic Search / mobile / South Korea,8,orders,Revenue: 775.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Taiwan,8,orders,Revenue: 518.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Mexico,7,orders,Revenue: 457.00 USD
+Orders by channel/device/country,Unknown / mobile / Russia,7,orders,Revenue: 364.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Poland,7,orders,Revenue: 239.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Malaysia,7,orders,"Revenue: 1,079.00 USD"
+Orders by channel/device/country,Unknown / mobile / Italy,7,orders,"Revenue: 1,618.00 USD"
+Orders by channel/device/country,Organic Search / desktop / South Korea,7,orders,Revenue: 440.00 USD
+Orders by channel/device/country,Unknown / mobile / Brazil,7,orders,Revenue: 943.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Hong Kong,7,orders,Revenue: 448.00 USD
+Orders by channel/device/country,Unknown / desktop / (not set),7,orders,Revenue: 267.00 USD
+Orders by channel/device/country,Organic Search / desktop / Australia,7,orders,Revenue: 469.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Turkey,7,orders,Revenue: 680.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / China,7,orders,Revenue: 436.00 USD
+Orders by channel/device/country,Unknown / mobile / Thailand,7,orders,Revenue: 445.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Poland,7,orders,Revenue: 685.00 USD
+Orders by channel/device/country,Organic Search / desktop / Mexico,7,orders,Revenue: 393.00 USD
+Orders by channel/device/country,Referral / desktop / India,7,orders,Revenue: 619.00 USD
+Orders by channel/device/country,Unknown / mobile / (not set),7,orders,Revenue: 360.00 USD
+Orders by channel/device/country,Unknown / mobile / Germany,7,orders,Revenue: 402.00 USD
+Orders by channel/device/country,Organic Search / tablet / United States,7,orders,Revenue: 286.00 USD
+Orders by channel/device/country,Paid Search / mobile / United States,6,orders,Revenue: 347.00 USD
+Orders by channel/device/country,Organic Search / mobile / Germany,6,orders,Revenue: 306.00 USD
+Orders by channel/device/country,Organic Search / mobile / Peru,6,orders,Revenue: 330.00 USD
+Orders by channel/device/country,Unknown / desktop / Czechia,6,orders,Revenue: 84.00 USD
+Orders by channel/device/country,Organic Search / mobile / Greece,6,orders,Revenue: 157.00 USD
+Orders by channel/device/country,Unknown / desktop / Brazil,6,orders,Revenue: 392.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Taiwan,6,orders,Revenue: 204.00 USD
+Orders by channel/device/country,Organic Search / desktop / Malaysia,6,orders,Revenue: 374.00 USD
+Orders by channel/device/country,Unknown / mobile / Philippines,6,orders,Revenue: 414.00 USD
+Orders by channel/device/country,Direct / desktop / United Kingdom,6,orders,"Revenue: 1,020.00 USD"
+Orders by channel/device/country,Google Obfuscated / mobile / Singapore,6,orders,Revenue: 377.00 USD
+Orders by channel/device/country,Organic Search / mobile / Netherlands,6,orders,Revenue: 217.00 USD
+Orders by channel/device/country,Unknown / desktop / South Korea,6,orders,Revenue: 386.00 USD
+Orders by channel/device/country,Unknown / mobile / Portugal,6,orders,Revenue: 485.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Italy,6,orders,Revenue: 553.00 USD
+Orders by channel/device/country,Organic Search / desktop / Peru,6,orders,Revenue: 398.00 USD
+Orders by channel/device/country,Organic Search / mobile / China,6,orders,Revenue: 613.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / (not set),5,orders,Revenue: 136.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / India,5,orders,Revenue: 271.00 USD
+Orders by channel/device/country,Organic Search / tablet / India,5,orders,Revenue: 571.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Colombia,5,orders,Revenue: 498.00 USD
+Orders by channel/device/country,Unknown / desktop / Indonesia,5,orders,Revenue: 339.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / (not set),5,orders,Revenue: 102.00 USD
+Orders by channel/device/country,Unknown / desktop / Philippines,5,orders,Revenue: 239.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Switzerland,5,orders,Revenue: 281.00 USD
+Orders by channel/device/country,Unknown / desktop / Switzerland,5,orders,Revenue: 290.00 USD
+Orders by channel/device/country,Organic Search / mobile / Ireland,5,orders,Revenue: 315.00 USD
+Orders by channel/device/country,Unknown / desktop / Israel,5,orders,Revenue: 215.00 USD
+Orders by channel/device/country,Organic Search / mobile / (not set),5,orders,Revenue: 268.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Netherlands,5,orders,Revenue: 440.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Israel,5,orders,Revenue: 272.00 USD
+Orders by channel/device/country,Unknown / mobile / South Korea,5,orders,Revenue: 341.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Hong Kong,5,orders,Revenue: 283.00 USD
+Orders by channel/device/country,Organic Search / mobile / Mexico,5,orders,Revenue: 330.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / South Korea,5,orders,Revenue: 195.00 USD
+Orders by channel/device/country,Direct / desktop / Austria,5,orders,Revenue: 110.00 USD
+Orders by channel/device/country,Unknown / desktop / Georgia,5,orders,Revenue: 99.00 USD
+Orders by channel/device/country,Referral / mobile / Canada,5,orders,Revenue: 309.00 USD
+Orders by channel/device/country,Direct / desktop / Taiwan,5,orders,Revenue: 289.00 USD
+Orders by channel/device/country,Direct / mobile / United Kingdom,5,orders,Revenue: 259.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Japan,5,orders,Revenue: 443.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Russia,5,orders,Revenue: 451.00 USD
+Orders by channel/device/country,Unknown / desktop / Singapore,5,orders,Revenue: 289.00 USD
+Orders by channel/device/country,Organic Search / desktop / Sweden,5,orders,Revenue: 267.00 USD
+Orders by channel/device/country,Organic Search / desktop / Russia,5,orders,Revenue: 289.00 USD
+Orders by channel/device/country,Unknown / mobile / Colombia,5,orders,Revenue: 377.00 USD
+Orders by channel/device/country,Organic Search / desktop / (not set),4,orders,Revenue: 197.00 USD
+Orders by channel/device/country,Organic Search / desktop / Vietnam,4,orders,Revenue: 113.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Russia,4,orders,Revenue: 271.00 USD
+Orders by channel/device/country,Unknown / mobile / Malaysia,4,orders,Revenue: 155.00 USD
+Orders by channel/device/country,Unknown / desktop / Saudi Arabia,4,orders,Revenue: 262.00 USD
+Orders by channel/device/country,Direct / desktop / Singapore,4,orders,Revenue: 364.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Thailand,4,orders,Revenue: 254.00 USD
+Orders by channel/device/country,Organic Search / desktop / Slovakia,4,orders,Revenue: 84.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Czechia,4,orders,Revenue: 160.00 USD
+Orders by channel/device/country,Organic Search / desktop / Austria,4,orders,Revenue: 149.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Denmark,4,orders,Revenue: 112.00 USD
+Orders by channel/device/country,Unknown / mobile / Sweden,4,orders,Revenue: 177.00 USD
+Orders by channel/device/country,Direct / desktop / Italy,4,orders,Revenue: 194.00 USD
+Orders by channel/device/country,Organic Search / mobile / Australia,4,orders,Revenue: 231.00 USD
+Orders by channel/device/country,Unknown / desktop / Portugal,4,orders,Revenue: 112.00 USD
+Orders by channel/device/country,Email / desktop / United States,4,orders,Revenue: 490.00 USD
+Orders by channel/device/country,Unknown / desktop / Thailand,4,orders,Revenue: 587.00 USD
+Orders by channel/device/country,Organic Search / desktop / Thailand,4,orders,Revenue: 316.00 USD
+Orders by channel/device/country,Unknown / mobile / Argentina,4,orders,Revenue: 249.00 USD
+Orders by channel/device/country,Organic Search / desktop / Poland,4,orders,Revenue: 381.00 USD
+Orders by channel/device/country,Unknown / mobile / Ireland,4,orders,Revenue: 643.00 USD
+Orders by channel/device/country,Organic Search / mobile / Poland,4,orders,Revenue: 188.00 USD
+Orders by channel/device/country,Unknown / mobile / Indonesia,4,orders,Revenue: 218.00 USD
+Orders by channel/device/country,Organic Search / desktop / Philippines,4,orders,Revenue: 142.00 USD
+Orders by channel/device/country,Organic Search / mobile / Pakistan,4,orders,Revenue: 378.00 USD
+Orders by channel/device/country,Paid Search / desktop / India,4,orders,Revenue: 190.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Pakistan,4,orders,Revenue: 420.00 USD
+Orders by channel/device/country,Organic Search / mobile / Ukraine,4,orders,Revenue: 352.00 USD
+Orders by channel/device/country,Organic Search / mobile / Thailand,4,orders,Revenue: 170.00 USD
+Orders by channel/device/country,Paid Search / desktop / Canada,3,orders,Revenue: 427.00 USD
+Orders by channel/device/country,Unknown / desktop / Bangladesh,3,orders,Revenue: 111.00 USD
+Orders by channel/device/country,Referral / mobile / Turkey,3,orders,Revenue: 184.00 USD
+Orders by channel/device/country,Direct / desktop / Turkey,3,orders,Revenue: 150.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Pakistan,3,orders,Revenue: 194.00 USD
+Orders by channel/device/country,Unknown / desktop / Hungary,3,orders,Revenue: 118.00 USD
+Orders by channel/device/country,Referral / desktop / Canada,3,orders,Revenue: 96.00 USD
+Orders by channel/device/country,Organic Search / desktop / Pakistan,3,orders,Revenue: 136.00 USD
+Orders by channel/device/country,Direct / mobile / China,3,orders,Revenue: 418.00 USD
+Orders by channel/device/country,Organic Search / desktop / Switzerland,3,orders,Revenue: 171.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / North Macedonia,3,orders,Revenue: 293.00 USD
+Orders by channel/device/country,Organic Search / mobile / Switzerland,3,orders,Revenue: 122.00 USD
+Orders by channel/device/country,Organic Search / mobile / Egypt,3,orders,Revenue: 108.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Egypt,3,orders,Revenue: 231.00 USD
+Orders by channel/device/country,Referral / mobile / India,3,orders,Revenue: 255.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Vietnam,3,orders,Revenue: 100.00 USD
+Orders by channel/device/country,Organic Search / desktop / Chile,3,orders,Revenue: 255.00 USD
+Orders by channel/device/country,Organic Search / mobile / Indonesia,3,orders,Revenue: 371.00 USD
+Orders by channel/device/country,Unknown / desktop / Uruguay,3,orders,Revenue: 143.00 USD
+Orders by channel/device/country,Direct / desktop / Netherlands,3,orders,Revenue: 306.00 USD
+Orders by channel/device/country,Referral / mobile / Indonesia,3,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Referral / desktop / France,3,orders,Revenue: 73.00 USD
+Orders by channel/device/country,Organic Search / desktop / Indonesia,3,orders,Revenue: 338.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Iraq,3,orders,Revenue: 385.00 USD
+Orders by channel/device/country,Unknown / desktop / Chile,3,orders,Revenue: 123.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Ireland,3,orders,Revenue: 188.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Ireland,3,orders,Revenue: 83.00 USD
+Orders by channel/device/country,Email / mobile / United States,3,orders,Revenue: 225.00 USD
+Orders by channel/device/country,Unknown / desktop / Sweden,3,orders,Revenue: 198.00 USD
+Orders by channel/device/country,Organic Search / desktop / United Arab Emirates,3,orders,Revenue: 290.00 USD
+Orders by channel/device/country,Unknown / mobile / Australia,3,orders,Revenue: 198.00 USD
+Orders by channel/device/country,Unknown / desktop / United Arab Emirates,3,orders,Revenue: 222.00 USD
+Orders by channel/device/country,Organic Search / desktop / Malta,3,orders,Revenue: 793.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Israel,3,orders,Revenue: 393.00 USD
+Orders by channel/device/country,Unknown / desktop / Tunisia,3,orders,Revenue: 193.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Puerto Rico,3,orders,Revenue: 263.00 USD
+Orders by channel/device/country,Direct / desktop / Russia,3,orders,Revenue: 131.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Malaysia,3,orders,Revenue: 376.00 USD
+Orders by channel/device/country,Organic Search / desktop / Czechia,3,orders,Revenue: 292.00 USD
+Orders by channel/device/country,Direct / mobile / Taiwan,3,orders,Revenue: 151.00 USD
+Orders by channel/device/country,Organic Search / mobile / Malaysia,3,orders,Revenue: 167.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / El Salvador,3,orders,Revenue: 165.00 USD
+Orders by channel/device/country,Unknown / desktop / Russia,3,orders,Revenue: 181.00 USD
+Orders by channel/device/country,Unknown / desktop / Denmark,3,orders,Revenue: 281.00 USD
+Orders by channel/device/country,Organic Search / tablet / Germany,3,orders,Revenue: 101.00 USD
+Orders by channel/device/country,Direct / mobile / Sweden,3,orders,Revenue: 74.00 USD
+Orders by channel/device/country,Unknown / tablet / Canada,3,orders,Revenue: 231.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Greece,3,orders,Revenue: 568.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Peru,3,orders,Revenue: 113.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Peru,3,orders,Revenue: 116.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Austria,3,orders,Revenue: 80.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Belgium,3,orders,Revenue: 82.00 USD
+Orders by channel/device/country,Unknown / desktop / Serbia,2,orders,Revenue: 43.00 USD
+Orders by channel/device/country,Organic Search / desktop / Saudi Arabia,2,orders,Revenue: 166.00 USD
+Orders by channel/device/country,Unknown / mobile / Belgium,2,orders,Revenue: 28.00 USD
+Orders by channel/device/country,Unknown / mobile / Greece,2,orders,Revenue: 121.00 USD
+Orders by channel/device/country,Direct / mobile / Japan,2,orders,Revenue: 100.00 USD
+Orders by channel/device/country,Referral / desktop / Japan,2,orders,Revenue: 173.00 USD
+Orders by channel/device/country,Organic Search / desktop / Slovenia,2,orders,Revenue: 154.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Slovenia,2,orders,Revenue: 37.00 USD
+Orders by channel/device/country,Organic Search / mobile / Slovenia,2,orders,Revenue: 73.00 USD
+Orders by channel/device/country,Unknown / mobile / Czechia,2,orders,Revenue: 51.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Jordan,2,orders,Revenue: 42.00 USD
+Orders by channel/device/country,Organic Search / mobile / Sri Lanka,2,orders,Revenue: 124.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Belgium,2,orders,Revenue: 177.00 USD
+Orders by channel/device/country,Organic Search / desktop / Bangladesh,2,orders,Revenue: 82.00 USD
+Orders by channel/device/country,Referral / mobile / United Kingdom,2,orders,Revenue: 163.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Bangladesh,2,orders,Revenue: 85.00 USD
+Orders by channel/device/country,Organic Search / mobile / Czechia,2,orders,Revenue: 86.00 USD
+Orders by channel/device/country,Unknown / tablet / United Kingdom,2,orders,Revenue: 78.00 USD
+Orders by channel/device/country,Unknown / desktop / Slovenia,2,orders,Revenue: 118.00 USD
+Orders by channel/device/country,Unknown / mobile / Sri Lanka,2,orders,Revenue: 113.00 USD
+Orders by channel/device/country,Organic Search / mobile / Colombia,2,orders,Revenue: 102.00 USD
+Orders by channel/device/country,Unknown / desktop / Bulgaria,2,orders,Revenue: 58.00 USD
+Orders by channel/device/country,Referral / desktop / Italy,2,orders,Revenue: 68.00 USD
+Orders by channel/device/country,Direct / desktop / Spain,2,orders,Revenue: 122.00 USD
+Orders by channel/device/country,Organic Search / mobile / Finland,2,orders,Revenue: 548.00 USD
+Orders by channel/device/country,Organic Search / mobile / Austria,2,orders,Revenue: 64.00 USD
+Orders by channel/device/country,Direct / mobile / Lithuania,2,orders,Revenue: 53.00 USD
+Orders by channel/device/country,Paid Search / desktop / Spain,2,orders,Revenue: 127.00 USD
+Orders by channel/device/country,Organic Search / mobile / Denmark,2,orders,Revenue: 60.00 USD
+Orders by channel/device/country,Unknown / desktop / Austria,2,orders,Revenue: 86.00 USD
+Orders by channel/device/country,Unknown / mobile / Austria,2,orders,Revenue: 226.00 USD
+Orders by channel/device/country,Unknown / desktop / Malaysia,2,orders,Revenue: 80.00 USD
+Orders by channel/device/country,Direct / mobile / Malaysia,2,orders,Revenue: 234.00 USD
+Orders by channel/device/country,Direct / mobile / Germany,2,orders,Revenue: 168.00 USD
+Orders by channel/device/country,Organic Search / desktop / South Africa,2,orders,Revenue: 77.00 USD
+Orders by channel/device/country,Direct / tablet / Spain,2,orders,Revenue: 141.00 USD
+Orders by channel/device/country,Organic Search / mobile / United Arab Emirates,2,orders,Revenue: 40.00 USD
+Orders by channel/device/country,Direct / desktop / Germany,2,orders,Revenue: 80.00 USD
+Orders by channel/device/country,Organic Search / desktop / Israel,2,orders,Revenue: 58.00 USD
+Orders by channel/device/country,Direct / desktop / Thailand,2,orders,Revenue: 537.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Portugal,2,orders,Revenue: 85.00 USD
+Orders by channel/device/country,Direct / mobile / Ireland,2,orders,Revenue: 136.00 USD
+Orders by channel/device/country,Organic Search / mobile / Sweden,2,orders,Revenue: 74.00 USD
+Orders by channel/device/country,Direct / desktop / Ireland,2,orders,Revenue: 129.00 USD
+Orders by channel/device/country,Organic Search / mobile / Hong Kong,2,orders,Revenue: 104.00 USD
+Orders by channel/device/country,Direct / mobile / Spain,2,orders,Revenue: 388.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Sweden,2,orders,Revenue: 136.00 USD
+Orders by channel/device/country,Referral / mobile / Taiwan,2,orders,Revenue: 80.00 USD
+Orders by channel/device/country,Unknown / tablet / Mexico,2,orders,Revenue: 74.00 USD
+Orders by channel/device/country,Organic Search / desktop / Ecuador,2,orders,Revenue: 152.00 USD
+Orders by channel/device/country,Organic Search / mobile / Portugal,2,orders,Revenue: 58.00 USD
+Orders by channel/device/country,Organic Search / desktop / Portugal,2,orders,Revenue: 475.00 USD
+Orders by channel/device/country,Affiliate / desktop / United States,2,orders,Revenue: 167.00 USD
+Orders by channel/device/country,Unknown / mobile / Morocco,2,orders,Revenue: 280.00 USD
+Orders by channel/device/country,Direct / desktop / South Korea,2,orders,Revenue: 106.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Morocco,2,orders,Revenue: 112.00 USD
+Orders by channel/device/country,Organic Search / desktop / Argentina,2,orders,Revenue: 81.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Uruguay,2,orders,Revenue: 54.00 USD
+Orders by channel/device/country,Referral / mobile / Netherlands,2,orders,Revenue: 49.00 USD
+Orders by channel/device/country,Organic Search / mobile / Ecuador,2,orders,Revenue: 100.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Ukraine,2,orders,Revenue: 126.00 USD
+Orders by channel/device/country,Direct / mobile / Netherlands,2,orders,Revenue: 82.00 USD
+Orders by channel/device/country,Unknown / desktop / Turkey,2,orders,Revenue: 249.00 USD
+Orders by channel/device/country,Organic Search / desktop / Costa Rica,2,orders,Revenue: 97.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / Vietnam,2,orders,Revenue: 46.00 USD
+Orders by channel/device/country,Email / desktop / India,2,orders,Revenue: 154.00 USD
+Orders by channel/device/country,Direct / desktop / Chile,2,orders,Revenue: 53.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / Netherlands,2,orders,Revenue: 98.00 USD
+Orders by channel/device/country,Paid Search / mobile / India,2,orders,Revenue: 52.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Vietnam,2,orders,Revenue: 142.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Finland,2,orders,Revenue: 88.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Philippines,2,orders,Revenue: 154.00 USD
+Orders by channel/device/country,Organic Search / desktop / New Zealand,2,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Organic Search / mobile / Nigeria,2,orders,Revenue: 215.00 USD
+Orders by channel/device/country,Unknown / desktop / Nigeria,2,orders,Revenue: 111.00 USD
+Orders by channel/device/country,Unknown / desktop / Finland,2,orders,Revenue: 107.00 USD
+Orders by channel/device/country,Organic Search / mobile / Philippines,2,orders,Revenue: 162.00 USD
+Orders by channel/device/country,Unknown / mobile / Finland,2,orders,Revenue: 288.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Colombia,2,orders,Revenue: 124.00 USD
+Orders by channel/device/country,Unknown / mobile / Peru,2,orders,Revenue: 97.00 USD
+Orders by channel/device/country,Unknown / desktop / Pakistan,2,orders,Revenue: 38.00 USD
+Orders by channel/device/country,Unknown / tablet / India,2,orders,Revenue: 140.00 USD
+Orders by channel/device/country,Unknown / desktop / Ukraine,2,orders,Revenue: 513.00 USD
+Orders by channel/device/country,Referral / mobile / South Korea,2,orders,Revenue: 201.00 USD
+Orders by channel/device/country,Unknown / desktop / Peru,2,orders,Revenue: 45.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / China,2,orders,Revenue: 76.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Kuwait,2,orders,Revenue: 81.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Sweden,2,orders,Revenue: 330.00 USD
+Orders by channel/device/country,Unknown / desktop / Belgium,2,orders,Revenue: 141.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Lebanon,1,orders,Revenue: 175.00 USD
+Orders by channel/device/country,Email / mobile / Vietnam,1,orders,Revenue: 46.00 USD
+Orders by channel/device/country,Organic Search / mobile / Paraguay,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Organic Search / tablet / Palestine,1,orders,Revenue: 101.00 USD
+Orders by channel/device/country,Organic Search / desktop / Palestine,1,orders,Revenue: 63.00 USD
+Orders by channel/device/country,Unknown / tablet / Pakistan,1,orders,Revenue: 55.00 USD
+Orders by channel/device/country,Unknown / mobile / Pakistan,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Referral / desktop / Pakistan,1,orders,Revenue: 36.00 USD
+Orders by channel/device/country,Email / mobile / Peru,1,orders,Revenue: 58.00 USD
+Orders by channel/device/country,Direct / mobile / Peru,1,orders,Revenue: 56.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Norway,1,orders,Revenue: 61.00 USD
+Orders by channel/device/country,Organic Search / desktop / Nigeria,1,orders,Revenue: 54.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Nigeria,1,orders,Revenue: 71.00 USD
+Orders by channel/device/country,Unknown / mobile / Nigeria,1,orders,Revenue: 176.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / New Zealand,1,orders,Revenue: 84.00 USD
+Orders by channel/device/country,Direct / mobile / Philippines,1,orders,Revenue: 106.00 USD
+Orders by channel/device/country,Unknown / mobile / New Zealand,1,orders,Revenue: 38.00 USD
+Orders by channel/device/country,Unknown / tablet / Philippines,1,orders,Revenue: 76.00 USD
+Orders by channel/device/country,Paid Search / tablet / Philippines,1,orders,Revenue: 137.00 USD
+Orders by channel/device/country,Organic Search / mobile / New Zealand,1,orders,Revenue: 76.00 USD
+Orders by channel/device/country,Unknown / desktop / New Zealand,1,orders,Revenue: 71.00 USD
+Orders by channel/device/country,Unknown / tablet / Netherlands,1,orders,Revenue: 71.00 USD
+Orders by channel/device/country,Organic Search / mobile / Morocco,1,orders,Revenue: 33.00 USD
+Orders by channel/device/country,Direct / mobile / Poland,1,orders,Revenue: 79.00 USD
+Orders by channel/device/country,Unknown / desktop / Morocco,1,orders,Revenue: 92.00 USD
+Orders by channel/device/country,Unknown / desktop / Mongolia,1,orders,Revenue: 79.00 USD
+Orders by channel/device/country,Direct / tablet / Mongolia,1,orders,Revenue: 55.00 USD
+Orders by channel/device/country,Direct / mobile / Portugal,1,orders,Revenue: 66.00 USD
+Orders by channel/device/country,Referral / mobile / Mexico,1,orders,Revenue: 95.00 USD
+Orders by channel/device/country,Direct / mobile / Mexico,1,orders,Revenue: 20.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Portugal,1,orders,Revenue: 46.00 USD
+Orders by channel/device/country,Unknown / mobile / Mexico,1,orders,Revenue: 116.00 USD
+Orders by channel/device/country,Unknown / desktop / Malta,1,orders,Revenue: 117.00 USD
+Orders by channel/device/country,Direct / desktop / Portugal,1,orders,Revenue: 44.00 USD
+Orders by channel/device/country,Unknown / mobile / Puerto Rico,1,orders,Revenue: 18.00 USD
+Orders by channel/device/country,Paid Search / mobile / Malaysia,1,orders,Revenue: 96.00 USD
+Orders by channel/device/country,Organic Search / desktop / Puerto Rico,1,orders,Revenue: 48.00 USD
+Orders by channel/device/country,Unknown / mobile / Qatar,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Organic Search / tablet / Romania,1,orders,Revenue: 76.00 USD
+Orders by channel/device/country,Unknown / desktop / Romania,1,orders,Revenue: 111.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Romania,1,orders,Revenue: 24.00 USD
+Orders by channel/device/country,Direct / mobile / Romania,1,orders,Revenue: 81.00 USD
+Orders by channel/device/country,Unknown / mobile / Romania,1,orders,Revenue: 144.00 USD
+Orders by channel/device/country,Referral / desktop / Malaysia,1,orders,Revenue: 53.00 USD
+Orders by channel/device/country,Paid Search / desktop / Malaysia,1,orders,Revenue: 129.00 USD
+Orders by channel/device/country,Organic Search / desktop / Macao,1,orders,Revenue: 42.00 USD
+Orders by channel/device/country,Direct / mobile / Macao,1,orders,Revenue: 49.00 USD
+Orders by channel/device/country,Unknown / mobile / Luxembourg,1,orders,Revenue: 12.00 USD
+Orders by channel/device/country,Email / mobile / Russia,1,orders,Revenue: 174.00 USD
+Orders by channel/device/country,Organic Search / desktop / Lebanon,1,orders,Revenue: 23.00 USD
+Orders by channel/device/country,Organic Search / mobile / Latvia,1,orders,Revenue: 38.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Saudi Arabia,1,orders,Revenue: 54.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Latvia,1,orders,Revenue: 20.00 USD
+Orders by channel/device/country,Organic Search / mobile / Saudi Arabia,1,orders,Revenue: 136.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Kuwait,1,orders,Revenue: 16.00 USD
+Orders by channel/device/country,Organic Search / mobile / Kuwait,1,orders,Revenue: 40.00 USD
+Orders by channel/device/country,Organic Search / desktop / Serbia,1,orders,Revenue: 50.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Serbia,1,orders,Revenue: 68.00 USD
+Orders by channel/device/country,Unknown / mobile / Kuwait,1,orders,Revenue: 123.00 USD
+Orders by channel/device/country,Unknown / mobile / Kosovo,1,orders,Revenue: 20.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Kenya,1,orders,Revenue: 48.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Kenya,1,orders,Revenue: 14.00 USD
+Orders by channel/device/country,Organic Search / mobile / Kenya,1,orders,Revenue: 58.00 USD
+Orders by channel/device/country,Organic Search / mobile / Kazakhstan,1,orders,Revenue: 131.00 USD
+Orders by channel/device/country,Direct / mobile / Singapore,1,orders,Revenue: 32.00 USD
+Orders by channel/device/country,Organic Search / tablet / Singapore,1,orders,Revenue: 34.00 USD
+Orders by channel/device/country,Unknown / desktop / Kazakhstan,1,orders,Revenue: 90.00 USD
+Orders by channel/device/country,Paid Search / desktop / Singapore,1,orders,Revenue: 22.00 USD
+Orders by channel/device/country,Referral / desktop / Singapore,1,orders,Revenue: 24.00 USD
+Orders by channel/device/country,Organic Search / mobile / Slovakia,1,orders,Revenue: 211.00 USD
+Orders by channel/device/country,Unknown / desktop / Slovakia,1,orders,Revenue: 104.00 USD
+Orders by channel/device/country,Direct / desktop / Japan,1,orders,Revenue: 29.00 USD
+Orders by channel/device/country,Referral / mobile / Japan,1,orders,Revenue: 6.00 USD
+Orders by channel/device/country,Unknown / mobile / Slovenia,1,orders,Revenue: 82.00 USD
+Orders by channel/device/country,Email / mobile / Japan,1,orders,Revenue: 92.00 USD
+Orders by channel/device/country,Organic Search / tablet / Japan,1,orders,Revenue: 33.00 USD
+Orders by channel/device/country,Direct / mobile / Italy,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Slovenia,1,orders,Revenue: 79.00 USD
+Orders by channel/device/country,Direct / mobile / Israel,1,orders,Revenue: 20.00 USD
+Orders by channel/device/country,Unknown / mobile / Israel,1,orders,Revenue: 38.00 USD
+Orders by channel/device/country,Direct / desktop / Israel,1,orders,Revenue: 23.00 USD
+Orders by channel/device/country,Organic Search / mobile / Israel,1,orders,Revenue: 98.00 USD
+Orders by channel/device/country,Unknown / desktop / Ireland,1,orders,Revenue: 75.00 USD
+Orders by channel/device/country,Referral / mobile / Ireland,1,orders,Revenue: 92.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Indonesia,1,orders,Revenue: 27.00 USD
+Orders by channel/device/country,Direct / desktop / Indonesia,1,orders,Revenue: 18.00 USD
+Orders by channel/device/country,Referral / desktop / South Korea,1,orders,Revenue: 13.00 USD
+Orders by channel/device/country,Organic Search / desktop / Hungary,1,orders,Revenue: 20.00 USD
+Orders by channel/device/country,Organic Search / mobile / Hungary,1,orders,Revenue: 139.00 USD
+Orders by channel/device/country,Unknown / mobile / Hong Kong,1,orders,Revenue: 99.00 USD
+Orders by channel/device/country,Paid Search / desktop / Hong Kong,1,orders,Revenue: 24.00 USD
+Orders by channel/device/country,Unknown / tablet / Hong Kong,1,orders,Revenue: 63.00 USD
+Orders by channel/device/country,Direct / desktop / Hong Kong,1,orders,Revenue: 41.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / Hong Kong,1,orders,Revenue: 7.00 USD
+Orders by channel/device/country,Referral / mobile / Hong Kong,1,orders,Revenue: 28.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Honduras,1,orders,Revenue: 14.00 USD
+Orders by channel/device/country,Organic Search / mobile / Guatemala,1,orders,Revenue: 16.00 USD
+Orders by channel/device/country,Organic Search / tablet / Spain,1,orders,Revenue: 20.00 USD
+Orders by channel/device/country,Unknown / mobile / Guatemala,1,orders,Revenue: 52.00 USD
+Orders by channel/device/country,Email / mobile / Spain,1,orders,Revenue: 35.00 USD
+Orders by channel/device/country,Referral / desktop / Spain,1,orders,Revenue: 27.00 USD
+Orders by channel/device/country,Unknown / desktop / Guatemala,1,orders,Revenue: 84.00 USD
+Orders by channel/device/country,Paid Search / desktop / Greece,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Sri Lanka,1,orders,Revenue: 72.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Sri Lanka,1,orders,Revenue: 55.00 USD
+Orders by channel/device/country,Unknown / desktop / Panama,1,orders,Revenue: 44.00 USD
+Orders by channel/device/country,Email / desktop / Germany,1,orders,Revenue: 24.00 USD
+Orders by channel/device/country,Paid Search / desktop / Germany,1,orders,Revenue: 18.00 USD
+Orders by channel/device/country,Paid Search / mobile / Germany,1,orders,Revenue: 33.00 USD
+Orders by channel/device/country,Organic Search / desktop / Georgia,1,orders,Revenue: 23.00 USD
+Orders by channel/device/country,Organic Search / mobile / Georgia,1,orders,Revenue: 21.00 USD
+Orders by channel/device/country,Direct / mobile / France,1,orders,Revenue: 94.00 USD
+Orders by channel/device/country,Organic Search / tablet / France,1,orders,Revenue: 22.00 USD
+Orders by channel/device/country,Organic Search / tablet / Switzerland,1,orders,Revenue: 32.00 USD
+Orders by channel/device/country,Referral / mobile / Finland,1,orders,Revenue: 4.00 USD
+Orders by channel/device/country,Email / desktop / Switzerland,1,orders,Revenue: 55.00 USD
+Orders by channel/device/country,Organic Search / desktop / Finland,1,orders,Revenue: 13.00 USD
+Orders by channel/device/country,Unknown / desktop / Egypt,1,orders,Revenue: 16.00 USD
+Orders by channel/device/country,Unknown / mobile / Egypt,1,orders,Revenue: 86.00 USD
+Orders by channel/device/country,Unknown / mobile / Switzerland,1,orders,Revenue: 79.00 USD
+Orders by channel/device/country,Organic Search / desktop / Egypt,1,orders,Revenue: 52.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Dominican Republic,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Organic Search / desktop / Dominican Republic,1,orders,Revenue: 56.00 USD
+Orders by channel/device/country,Unknown / desktop / Dominican Republic,1,orders,Revenue: 138.00 USD
+Orders by channel/device/country,Unknown / mobile / Dominican Republic,1,orders,Revenue: 56.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Dominican Republic,1,orders,Revenue: 74.00 USD
+Orders by channel/device/country,Direct / mobile / Denmark,1,orders,Revenue: 99.00 USD
+Orders by channel/device/country,Unknown / mobile / Denmark,1,orders,Revenue: 15.00 USD
+Orders by channel/device/country,Unknown / tablet / Taiwan,1,orders,Revenue: 20.00 USD
+Orders by channel/device/country,Organic Search / desktop / Denmark,1,orders,Revenue: 49.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / Taiwan,1,orders,Revenue: 111.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Denmark,1,orders,Revenue: 65.00 USD
+Orders by channel/device/country,Referral / desktop / Denmark,1,orders,Revenue: 46.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / Czechia,1,orders,Revenue: 34.00 USD
+Orders by channel/device/country,Unknown / mobile / Cyprus,1,orders,Revenue: 89.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Cyprus,1,orders,Revenue: 15.00 USD
+Orders by channel/device/country,Unknown / desktop / Croatia,1,orders,Revenue: 18.00 USD
+Orders by channel/device/country,Unknown / tablet / Thailand,1,orders,Revenue: 100.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Croatia,1,orders,Revenue: 32.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Costa Rica,1,orders,Revenue: 128.00 USD
+Orders by channel/device/country,Direct / mobile / Costa Rica,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Paid Search / mobile / Colombia,1,orders,Revenue: 11.00 USD
+Orders by channel/device/country,Direct / desktop / Colombia,1,orders,Revenue: 110.00 USD
+Orders by channel/device/country,Direct / mobile / Colombia,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Direct / mobile / Turkey,1,orders,Revenue: 24.00 USD
+Orders by channel/device/country,Direct / desktop / China,1,orders,Revenue: 81.00 USD
+Orders by channel/device/country,Paid Search / desktop / China,1,orders,Revenue: 91.00 USD
+Orders by channel/device/country,Email / desktop / China,1,orders,Revenue: 88.00 USD
+Orders by channel/device/country,Referral / desktop / Turkey,1,orders,Revenue: 22.00 USD
+Orders by channel/device/country,Paid Search / desktop / Turkey,1,orders,Revenue: 52.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / Turkey,1,orders,Revenue: 32.00 USD
+Orders by channel/device/country,Referral / mobile / China,1,orders,Revenue: 80.00 USD
+Orders by channel/device/country,Organic Search / tablet / China,1,orders,Revenue: 161.00 USD
+Orders by channel/device/country,Unknown / mobile / Ukraine,1,orders,Revenue: 45.00 USD
+Orders by channel/device/country,Direct / mobile / Chile,1,orders,Revenue: 40.00 USD
+Orders by channel/device/country,Direct / desktop / Ukraine,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Ukraine,1,orders,Revenue: 28.00 USD
+Orders by channel/device/country,Direct / desktop / United Arab Emirates,1,orders,Revenue: 38.00 USD
+Orders by channel/device/country,Unknown / mobile / Chile,1,orders,Revenue: 28.00 USD
+Orders by channel/device/country,Direct / tablet / Canada,1,orders,Revenue: 130.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / United Arab Emirates,1,orders,Revenue: 60.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / United Arab Emirates,1,orders,Revenue: 42.00 USD
+Orders by channel/device/country,Paid Search / mobile / Canada,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Organic Search / tablet / Canada,1,orders,Revenue: 71.00 USD
+Orders by channel/device/country,Email / desktop / Canada,1,orders,Revenue: 74.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Cambodia,1,orders,Revenue: 45.00 USD
+Orders by channel/device/country,Unknown / mobile / Bulgaria,1,orders,Revenue: 40.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Bulgaria,1,orders,Revenue: 72.00 USD
+Orders by channel/device/country,Organic Search / desktop / Bulgaria,1,orders,Revenue: 89.00 USD
+Orders by channel/device/country,Direct / tablet / Brazil,1,orders,Revenue: 48.00 USD
+Orders by channel/device/country,Paid Search / mobile / Brazil,1,orders,Revenue: 26.00 USD
+Orders by channel/device/country,Referral / desktop / United Kingdom,1,orders,Revenue: 71.00 USD
+Orders by channel/device/country,Direct / mobile / Brazil,1,orders,Revenue: 55.00 USD
+Orders by channel/device/country,Referral / desktop / Brazil,1,orders,Revenue: 58.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / United Kingdom,1,orders,Revenue: 46.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Bosnia & Herzegovina,1,orders,Revenue: 49.00 USD
+Orders by channel/device/country,Unknown / mobile / Bolivia,1,orders,Revenue: 92.00 USD
+Orders by channel/device/country,Organic Search / mobile / Belgium,1,orders,Revenue: 24.00 USD
+Orders by channel/device/country,Direct / mobile / Belgium,1,orders,Revenue: 46.00 USD
+Orders by channel/device/country,Unknown / desktop / Belarus,1,orders,Revenue: 80.00 USD
+Orders by channel/device/country,Unknown / mobile / Bangladesh,1,orders,Revenue: 50.00 USD
+Orders by channel/device/country,Organic Search / mobile / Bangladesh,1,orders,Revenue: 24.00 USD
+Orders by channel/device/country,Unknown / desktop / Bahrain,1,orders,Revenue: 206.00 USD
+Orders by channel/device/country,Direct / tablet / United States,1,orders,Revenue: 120.00 USD
+Orders by channel/device/country,Organic Search / desktop / Bahamas,1,orders,Revenue: 24.00 USD
+Orders by channel/device/country,Organic Search / tablet / Austria,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Google Obfuscated / tablet / Austria,1,orders,Revenue: 14.00 USD
+Orders by channel/device/country,Referral / mobile / Australia,1,orders,Revenue: 38.00 USD
+Orders by channel/device/country,Direct / desktop / Australia,1,orders,Revenue: 34.00 USD
+Orders by channel/device/country,Paid Search / mobile / Australia,1,orders,Revenue: 26.00 USD
+Orders by channel/device/country,Unknown / mobile / Armenia,1,orders,Revenue: 85.00 USD
+Orders by channel/device/country,Organic Search / mobile / Argentina,1,orders,Revenue: 79.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Argentina,1,orders,Revenue: 7.00 USD
+Orders by channel/device/country,Social / desktop / United States,1,orders,Revenue: 16.00 USD
+Orders by channel/device/country,Email / tablet / United States,1,orders,Revenue: 60.00 USD
+Orders by channel/device/country,Paid Search / mobile / Argentina,1,orders,Revenue: 95.00 USD
+Orders by channel/device/country,Referral / mobile / Argentina,1,orders,Revenue: 39.00 USD
+Orders by channel/device/country,Organic Search / tablet / Uruguay,1,orders,Revenue: 14.00 USD
+Orders by channel/device/country,Direct / desktop / Algeria,1,orders,Revenue: 63.00 USD
+Orders by channel/device/country,Organic Search / mobile / Uruguay,1,orders,Revenue: 38.00 USD
+Orders by channel/device/country,Google Obfuscated / desktop / Venezuela,1,orders,Revenue: 11.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Algeria,1,orders,Revenue: 21.00 USD
+Orders by channel/device/country,Paid Search / desktop / Vietnam,1,orders,Revenue: 50.00 USD
+Orders by channel/device/country,Google Obfuscated / mobile / Albania,1,orders,Revenue: 31.00 USD
+Orders by channel/device/country,Direct / mobile / (not set),1,orders,Revenue: 199.00 USD
+Orders by channel/device/country,Direct / desktop / (not set),1,orders,Revenue: 12.00 USD
+Orders by channel/device/country,Unknown / mobile / Vietnam,1,orders,Revenue: 120.00 USD
+Orders by channel/device/country,Organic Search / desktop / Lithuania,1,orders,Revenue: 30.00 USD
+Orders by channel/device/country,Email / desktop / Vietnam,1,orders,Revenue: 84.00 USD
+Orders by channel/device/country,Organic Search / desktop / Sri Lanka,1,orders,Revenue: 36.00 USD
+Reconciled orders total,All dimensions,4918,orders,
+Reconciled revenue total,All dimensions,340145.0,USD,
