@@ -1019,7 +1019,32 @@ Aucun identifiant ou secret ne doit être ajouté au dépôt Git.
 
 En production, il est recommandé d'utiliser Secret Manager et des comptes de service dédiés avec des autorisations minimales.
 
-## 21. Améliorations envisageables
+## 21. Questions de conception
+
+### Calcul des utilisateurs sur une période
+
+Les utilisateurs uniques d'une journée ne peuvent pas être additionnés directement pour obtenir le nombre d'utilisateurs uniques sur plusieurs jours, car un même utilisateur peut visiter le site à plusieurs dates. L'addition des utilisateurs quotidiens entraînerait donc un double comptage.
+
+Pour calculer les utilisateurs uniques d'un mois, il faut effectuer un `COUNT(DISTINCT user_pseudo_id)` sur l'ensemble des événements ou sessions de la période mensuelle, et non additionner les utilisateurs uniques de chaque journée.
+
+Par exemple, si 1 000 utilisateurs uniques sont comptabilisés le lundi et 1 000 le mardi, cela ne signifie pas que 2 000 utilisateurs uniques ont visité le site sur ces deux jours : certains utilisateurs peuvent être présents les deux jours.
+
+Le calcul doit donc être effectué au niveau de la période demandée, en dédupliquant les identifiants utilisateurs sur l'ensemble de cette période.
+
+### Stratégie de partitionnement
+
+Le partitionnement par date n'est pas systématiquement pertinent pour les petites tables. Pour une table de sessions de quelques dizaines de Mo, le partitionnement apporte généralement peu de bénéfices, car le volume de données à lire reste faible.
+
+À titre indicatif, le partitionnement devient davantage intéressant lorsque les tables atteignent plusieurs Go, notamment autour de 1 Go et au-delà, lorsque les requêtes filtrent régulièrement les données par date. Ce seuil n'est pas une règle absolue : il dépend du volume de données, des requêtes exécutées, de leur fréquence et des coûts de lecture.
+
+Dans BigQuery, le partitionnement par date permet de limiter les données scannées lorsque les requêtes filtrent sur la colonne de partition. Il peut ainsi réduire les coûts de requête et améliorer les performances.
+
+Le choix du partitionnement doit donc être basé sur les volumes de données, les patterns de requêtes et les bytes processed observés, plutôt que sur un seuil fixe.
+
+Pour la table de sessions du projet, dont le volume reste limité, le partitionnement par date n'est pas indispensable à ce stade. Il pourra être envisagé lorsque le volume et les usages analytiques le justifieront.
+
+
+## 22. Améliorations envisageables
 
 Plusieurs évolutions permettraient de renforcer la solution en production :
 
@@ -1035,7 +1060,7 @@ Plusieurs évolutions permettraient de renforcer la solution en production :
 - optimiser les modèles et les vues selon les usages réels de Looker Studio ;
 - faire évoluer le partitionnement de la table brute pour obtenir un véritable découpage quotidien.
 
-## 22. Livrables
+## 23. Livrables
 
 - Code Python d'ingestion et de transformation.
 - Requêtes SQL de modélisation.
