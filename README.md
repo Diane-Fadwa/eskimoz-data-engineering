@@ -30,51 +30,7 @@ Le pipeline utilise Python pour l'orchestration, la configuration, les règles m
 | Devise des revenus | USD |
 
 ## 2. Architecture
-
-flowchart TD
-    A["GA4 Public Dataset<br/>Google BigQuery"] --> B["Python Ingestion<br/>Extraction par date"]
-
-    B --> C["Staging Tables<br/>Logs & contrôle de chargement"]
-
-    C --> D[("RAW<br/>ga4_events<br/>4 295 584 événements")]
-
-    D --> E["Python Transformation<br/>BigQuery SQL"]
-
-    E --> F["Data Modeling"]
-
-    F --> G[("fct_sessions")]
-    F --> H[("fct_orders")]
-    F --> I[("fct_order_items")]
-
-    G --> J["Aggregations"]
-    H --> J
-    I --> J
-
-    J --> K[("agg_daily_channel")]
-    J --> L[("agg_products")]
-
-    K --> M["Analytical Views"]
-    L --> M
-
-    M --> N["vw_daily_channel_trends"]
-    M --> O["vw_products_by_channel"]
-
-    N --> P["Looker Studio"]
-    O --> P
-
-    P --> Q["Overview"]
-    P --> R["Acquisition"]
-    P --> S["Products"]
-
-    class A external
-    class B,C,E,F,J,M processing
-    class D,G,H,I,K,L,N,O storage
-    class P,Q,R,S analytics
-
-    classDef external fill:#E8F1FF,stroke:#4472C4,color:#1B365D
-    classDef processing fill:#FFF2CC,stroke:#D6A100,color:#5C4500
-    classDef storage fill:#E2F0D9,stroke:#548235,color:#274E13
-    classDef analytics fill:#FCE4D6,stroke:#C65911,color:#843C0C
+![Architecture du pipeline](screenshots/architecture_pipeline.png)
 
 
 ### Technologies utilisées
@@ -926,24 +882,7 @@ Cette approche réduit les scans inutiles et améliore les temps de réponse du 
 
 Pour un pipeline quotidien de cette nature, une architecture possible est :
 
-flowchart LR
-    A["Cloud Scheduler<br/>Scheduled Trigger"] --> B["Cloud Run Job"]
-
-    B --> C["Python Data Pipeline"]
-
-    C --> D[("BigQuery<br/>Raw & Marts")]
-
-    D --> E["Looker Studio<br/>Dashboards"]
-
-    class A trigger
-    class B,C processing
-    class D storage
-    class E analytics
-
-    classDef trigger fill:#E8F1FF,stroke:#4472C4,color:#1B365D
-    classDef processing fill:#FFF2CC,stroke:#D6A100,color:#5C4500
-    classDef storage fill:#E2F0D9,stroke:#548235,color:#274E13
-    classDef analytics fill:#FCE4D6,stroke:#C65911,color:#843C0C
+![Architecture cloud cible](screenshots/architecture_cloud.png)
 
 Cloud Scheduler déclenche le traitement quotidien. Cloud Run Job exécute le code Python dans un environnement conteneurisé. BigQuery effectue les traitements analytiques.
 
